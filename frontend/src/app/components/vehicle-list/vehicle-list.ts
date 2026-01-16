@@ -61,4 +61,8 @@ export class VehicleListComponent implements OnInit {
       });
     }
   }
+
+  exportData(): void {
+    this.vehicleService.exportVehicles();
+  }
 }

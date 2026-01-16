@@ -66,4 +66,27 @@ public class VehicleController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @GetMapping("/export")
+    public ResponseEntity<org.springframework.core.io.Resource> exportVehicles() {
+        List<Vehicle> vehicles = vehicleService.getAllVehicles();
+        StringBuilder csv = new StringBuilder();
+        csv.append("ID,Make,Model,Year,License Plate,Owner Name\n");
+        for (Vehicle v : vehicles) {
+            csv.append(v.getId()).append(",")
+                    .append(v.getMake()).append(",")
+                    .append(v.getModel()).append(",")
+                    .append(v.getYear()).append(",")
+                    .append(v.getLicensePlate()).append(",")
+                    .append(v.getOwnerName()).append("\n");
+        }
+
+        org.springframework.core.io.ByteArrayResource resource = new org.springframework.core.io.ByteArrayResource(
+                csv.toString().getBytes());
+
+        return ResponseEntity.ok()
+                .header(org.springframework.http.HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=vehicles.csv")
+                .contentType(org.springframework.http.MediaType.parseMediaType("text/csv"))
+                .body(resource);
+    }
 }

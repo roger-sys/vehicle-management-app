@@ -4,9 +4,14 @@
       <h2>Vehicle Fleet</h2>
       <p class="subtitle">Manage your inventory efficiently</p>
     </div>
-    <a routerLink="/vehicles/new" class="btn btn-primary">
-      <span>+ Add Vehicle</span>
-    </a>
+    <div class="actions">
+      <button (click)="exportData()" class="btn btn-secondary" style="margin-right: 1rem;">
+        <span>⬇️ Export CSV</span>
+      </button>
+      <a routerLink="/vehicles/new" class="btn btn-primary">
+        <span>+ Add Vehicle</span>
+      </a>
+    </div>
   </div>
 
   <div class="stats-grid" *ngIf="stats">
@@ -52,7 +57,10 @@
         <div class="vehicle-icon" *ngIf="!vehicle.photoUrl">🚗</div>
         <div class="vehicle-info">
           <h3>{{ vehicle.make }} {{ vehicle.model }}</h3>
-          <span class="year-badge">{{ vehicle.year }}</span>
+          <div class="badges">
+            <span class="year-badge">{{ vehicle.year }}</span>
+            <span class="expired-badge" *ngIf="vehicle.insuranceExpired">Expired Insurance</span>
+          </div>
         </div>
       </div>
 

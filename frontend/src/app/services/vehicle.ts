@@ -10,6 +10,7 @@ export interface Vehicle {
   licensePlate: string;
   ownerName: string;
   photoUrl?: string;
+  insuranceExpired?: boolean;
 }
 
 @Injectable({
@@ -52,6 +53,10 @@ export class VehicleService {
 
   getStats(): Observable<DashboardStats> {
     return this.http.get<DashboardStats>('http://localhost:8080/api/stats');
+  }
+
+  exportVehicles(): void {
+    window.open(`${this.apiUrl}/export`, '_blank');
   }
 }
 

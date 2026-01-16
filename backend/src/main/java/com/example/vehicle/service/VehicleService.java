@@ -15,11 +15,23 @@ public class VehicleService {
     private VehicleRepository vehicleRepository;
 
     public List<Vehicle> getAllVehicles() {
-        return vehicleRepository.findAll();
+        List<Vehicle> vehicles = vehicleRepository.findAll();
+        vehicles.forEach(this::checkInsuranceExpiry);
+        return vehicles;
     }
 
     public Optional<Vehicle> getVehicleById(Long id) {
-        return vehicleRepository.findById(id);
+        Optional<Vehicle> vehicle = vehicleRepository.findById(id);
+        vehicle.ifPresent(this::checkInsuranceExpiry);
+        return vehicle;
+    }
+
+    private void checkInsuranceExpiry(Vehicle vehicle) {
+        if (vehicle.getInsurance() != null &&
+                vehicle.getInsurance().getExpiryDate() != null &&
+                vehicle.getInsurance().getExpiryDate().isBefore(java.time.LocalDate.now())) {
+            vehicle.setInsuranceExpired(true);
+        }
     }
 
     public Vehicle createVehicle(Vehicle vehicle) {

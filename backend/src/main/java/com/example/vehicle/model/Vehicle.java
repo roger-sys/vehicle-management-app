@@ -26,4 +26,11 @@ public class Vehicle {
     private String licensePlate;
     private String ownerName;
     private String photoUrl;
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @jakarta.persistence.OneToOne(mappedBy = "vehicle", cascade = jakarta.persistence.CascadeType.ALL)
+    private Insurance insurance;
+
+    @jakarta.persistence.Transient
+    private boolean insuranceExpired;
 }
