@@ -9,6 +9,7 @@ backend/.idea/
 backend/*.iml
 backend/.vscode/
 backend/uploads/
+backend/src/main/resources/application.properties
 
 # Frontend (Node/Angular)
 frontend/node_modules/
