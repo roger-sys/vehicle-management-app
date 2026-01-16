@@ -1,0 +1,83 @@
+<div class="container fade-in">
+  <div class="header-section">
+    <div>
+      <h2>Vehicle Fleet</h2>
+      <p class="subtitle">Manage your inventory efficiently</p>
+    </div>
+    <a routerLink="/vehicles/new" class="btn btn-primary">
+      <span>+ Add Vehicle</span>
+    </a>
+  </div>
+
+  <div class="stats-grid" *ngIf="stats">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div class="stat-info">
+        <h3>Total Vehicles</h3>
+        <p>{{ stats.totalVehicles }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🆕</div>
+      <div class="stat-info">
+        <h3>Latest Addition</h3>
+        <p>{{ stats.latestVehicle }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-info">
+        <h3>Service Due</h3>
+        <p>{{ stats.upcomingServices }}</p>
+      </div>
+    </div>
+  </div>
+
+  <app-dashboard-charts></app-dashboard-charts>
+
+  <div class="search-section">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" [(ngModel)]="searchTerm" (input)="filterVehicles()"
+        placeholder="Search by make, model, year, or plate..." class="search-input">
+    </div>
+  </div>
+
+  <div class="vehicle-grid">
+    <div *ngFor="let vehicle of filteredVehicles" class="vehicle-card">
+      <div class="card-header" [class.has-photo]="vehicle.photoUrl">
+        <div class="vehicle-photo" *ngIf="vehicle.photoUrl">
+          <img [src]="'http://localhost:8080' + vehicle.photoUrl" [alt]="vehicle.make">
+        </div>
+        <div class="vehicle-icon" *ngIf="!vehicle.photoUrl">🚗</div>
+        <div class="vehicle-info">
+          <h3>{{ vehicle.make }} {{ vehicle.model }}</h3>
+          <span class="year-badge">{{ vehicle.year }}</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="info-row">
+          <span class="label">License Plate</span>
+          <span class="value">{{ vehicle.licensePlate }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Owner</span>
+          <span class="value">{{ vehicle.ownerName }}</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <a [routerLink]="['/vehicles/edit', vehicle.id]" class="btn btn-secondary btn-sm">Edit</a>
+        <button (click)="deleteVehicle(vehicle.id!)" class="btn btn-danger btn-sm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="vehicles.length === 0" class="empty-state">
+    <div class="empty-icon">🚙</div>
+    <h3>No vehicles found</h3>
+    <p>Get started by adding your first vehicle to the fleet.</p>
+    <a routerLink="/vehicles/new" class="btn btn-primary">Add Vehicle</a>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+<div class="container fade-in">
+    <div class="header-section">
+        <div>
+            <h2>Service Records</h2>
+            <p class="subtitle">Track maintenance history</p>
+        </div>
+    </div>
+
+    <div class="layout-grid">
+        <!-- Vehicle Selection Sidebar -->
+        <div class="vehicle-sidebar">
+            <h3>Select Vehicle</h3>
+            <div class="vehicle-list">
+                <div *ngFor="let vehicle of vehicles" (click)="selectVehicle(vehicle)"
+                    [class.active]="selectedVehicle?.id === vehicle.id" class="vehicle-item">
+                    <div class="vehicle-icon">🚗</div>
+                    <div class="vehicle-info">
+                        <h4>{{ vehicle.make }} {{ vehicle.model }}</h4>
+                        <span>{{ vehicle.licensePlate }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Records Content -->
+        <div class="records-content" *ngIf="selectedVehicle">
+            <div class="content-header">
+                <h3>History for {{ selectedVehicle.make }} {{ selectedVehicle.model }}</h3>
+                <button (click)="showForm = !showForm" class="btn btn-primary">
+                    {{ showForm ? 'Cancel' : '+ Add Record' }}
+                </button>
+            </div>
+
+            <!-- Add Record Form -->
+            <div *ngIf="showForm" class="record-form fade-in">
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" [(ngModel)]="newRecord.date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" [(ngModel)]="newRecord.description" placeholder="e.g., Oil Change"
+                        class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Cost</label>
+                    <input type="number" [(ngModel)]="newRecord.cost" class="form-control">
+                </div>
+                <button (click)="addRecord()" class="btn btn-success"
+                    [disabled]="!newRecord.date || !newRecord.description">Save Record</button>
+            </div>
+
+            <!-- Records List -->
+            <div class="records-list">
+                <div *ngFor="let record of serviceRecords" class="record-card">
+                    <div class="record-date">
+                        <span class="day">{{ record.date | date:'dd' }}</span>
+                        <span class="month">{{ record.date | date:'MMM' }}</span>
+                        <span class="year">{{ record.date | date:'yyyy' }}</span>
+                    </div>
+                    <div class="record-details">
+                        <h4>{{ record.description }}</h4>
+                        <span class="cost">${{ record.cost }}</span>
+                    </div>
+                    <button (click)="deleteRecord(record.id!)" class="btn-icon">🗑️</button>
+                </div>
+                <div *ngIf="serviceRecords.length === 0" class="empty-state-small">
+                    <p>No service records found.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-selection" *ngIf="!selectedVehicle">
+            <div class="empty-icon">👈</div>
+            <h3>Select a vehicle to view records</h3>
+        </div>
+    </div>
+</div>

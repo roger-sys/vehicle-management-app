@@ -1,0 +1,28 @@
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon">🏎️</div>
+            <h1>VehicleMgr</h1>
+        </div>
+
+        <nav class="nav-menu">
+            <a *ngFor="let item of menuItems" [routerLink]="item.route" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: item.route === '/'}" class="nav-item">
+                <span class="nav-icon">{{ item.icon }}</span>
+                <span class="nav-label">{{ item.label }}</span>
+            </a>
+        </nav>
+
+        <div class="user-profile">
+            <div class="avatar">👤</div>
+            <div class="user-info">
+                <span class="name">Admin User</span>
+                <button (click)="logout()" class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <router-outlet></router-outlet>
+    </main>
+</div>
